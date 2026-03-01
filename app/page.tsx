@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Zap, Palette, Shield, Layers, Code2, Smartphone, Github, ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 
 const features = [
   { icon: <Zap className="h-6 w-6 text-yellow-500" />, title: "Next.js 15 App Router", description: "최신 App Router로 강력한 서버 컴포넌트와 스트리밍을 활용하세요." },
@@ -51,10 +52,10 @@ export default function HomePage() {
             </p>
             <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Button size="lg" asChild className="gap-2">
-                <Link href="https://github.com" target="_blank">시작하기 <ArrowRight className="h-4 w-4" /></Link>
+                <Link href={siteConfig.links.github} target="_blank">시작하기 <ArrowRight className="h-4 w-4" /></Link>
               </Button>
               <Button size="lg" variant="outline" asChild className="gap-2">
-                <Link href="https://github.com" target="_blank"><Github className="h-4 w-4" /> GitHub에서 보기</Link>
+                <Link href={siteConfig.links.github} target="_blank"><Github className="h-4 w-4" /> GitHub에서 보기</Link>
               </Button>
             </div>
             <div className="mt-12 flex flex-wrap justify-center gap-2">
@@ -99,14 +100,14 @@ export default function HomePage() {
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">지금 바로 시작하세요</h2>
               <p className="mt-4 text-muted-foreground">이 스타터킷을 클론하고 5분 안에 개발을 시작할 수 있습니다.</p>
               <div className="mt-8 rounded-lg border bg-muted/50 p-4 text-left font-mono text-sm">
-                <span className="text-muted-foreground">$ </span>git clone https://github.com/your-repo/claude-nextjs-starterkit<br />
+                <span className="text-muted-foreground">$ </span>git clone {siteConfig.links.github}<br />
                 <span className="text-muted-foreground">$ </span>cd claude-nextjs-starterkit<br />
                 <span className="text-muted-foreground">$ </span>bun install<br />
                 <span className="text-muted-foreground">$ </span>bun dev
               </div>
               <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
                 <Button size="lg" asChild className="gap-2">
-                  <Link href="https://github.com" target="_blank"><Github className="h-4 w-4" /> GitHub에서 클론하기</Link>
+                  <Link href={siteConfig.links.github} target="_blank"><Github className="h-4 w-4" /> GitHub에서 클론하기</Link>
                 </Button>
                 <Button size="lg" variant="ghost" asChild>
                   <Link href="#features">기능 살펴보기</Link>
